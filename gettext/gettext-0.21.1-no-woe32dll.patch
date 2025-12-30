@@ -1,0 +1,31 @@
+--- origsrc/gettext-tools/configure.ac	2022-10-09 14:51:26.000000000 -0600
++++ src/gettext-tools/configure.ac	2022-10-29 12:10:01.698038800 -0600
+@@ -103,7 +103,7 @@ LT_LANG([Windows Resource])
+ dnl On mingw and Cygwin, we can activate special Makefile rules which add
+ dnl version information to the shared libraries and executables.
+ case "$host_os" in
+-  mingw* | cygwin*) special_makefile_rules=woe32 ;;
++  mingw*) special_makefile_rules=woe32 ;;
+   os2*) special_makefile_rules=os2 ;;
+   *) special_makefile_rules=none ;;
+ esac
+@@ -282,7 +282,7 @@ dnl    must arrange to define the auxili
+ dnl    exported variables _also_ in the static library.
+ if test "$enable_shared" = yes; then
+   case "$host_os" in
+-    mingw* | cygwin*) is_woe32dll=yes ;;
++    mingw*) is_woe32dll=yes ;;
+     *) is_woe32dll=no ;;
+   esac
+ else
+--- origsrc/m4/woe32-dll.m4	2022-09-11 04:22:30.000000000 -0600
++++ src/m4/woe32-dll.m4	2022-10-29 12:10:01.698038800 -0600
+@@ -30,7 +30,7 @@ AC_DEFUN([gl_WOE32_DLL],
+ [
+   AC_REQUIRE([AC_CANONICAL_HOST])
+   case "$host_os" in
+-    mingw* | cygwin*)
++    mingw*)
+       AC_CACHE_CHECK([for auto-import of symbols],
+         [gl_cv_ld_autoimport],
+         [dnl --disable-auto-import is unsupported in MSVC and in MSVC/clang.

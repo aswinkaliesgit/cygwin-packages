@@ -1,0 +1,306 @@
+#|/usr/bin/cygport
+# gettext.cygport - gettext Cygwin packages build control script
+
+NAME=gettext
+VERSION=0.22.5
+RELEASE=1
+
+CATEGORY="Text"
+SUMMARY="GNU Internationalization library and utilities"
+#XARCH=$ARCH
+DESCRIPTION="A well integrated set of tools and documentation that provides a
+framework for producing multi-lingual messages in programs.
+Includes a set of conventions for writing programs to support message
+catalogs, a directory and file naming organization for message catalogs,
+a library for retrieving translated messages, and programs for handling
+translatable and translated strings."
+#Package provides Mingw MS VC RT-,Cygwin nn cross-linked binaries, NOT Cygwin binaries,
+#for use with the mingw64-$XARCH-pc-cygwin gcc cross compiler, installed in
+#/usr/$XARCH-w64-mingw32,-pc-cygwin/sys-root/mingw,usr/{bin,lib,include}/."
+
+HOMEPAGE=https://www.gnu.org/software/gettext/
+BASE=${NAME##*-}
+FEDORA=https://src.fedoraproject.org/rpms/$BASE/raw/f39/f
+SRC_DIR=$BASE-$VERSION
+SRC_URI=mirror://gnu/$BASE/$BASE-$VERSION.tar.lz    # .lz < .xz
+SRC_URI+=" $SRC_URI.sig"
+SRC_URI+="
+	$FEDORA/msghack.py
+	$FEDORA/msghack.1
+"
+
+PATCH_URI="
+	gettext-tools-tests-locale-ll-es.patch
+	gettext-0.21.1-autopoint-V.patch
+	gettext-0.21.1-cygwin-ftm.patch
+	gettext-0.22-no-woe32dll-gettext-tools-configure-ac.patch
+	gettext-0.22-no-woe32dll-m4-woe32-dll-m4.patch
+	gettext-0.22.2-disable-libtextstyle.patch
+	gettext-0.22.5-gettext-runtime-intl-gnulib-lib-localcharset-c.patch
+	gettext-0.22.5-gettext-runtime-gnulib-lib-localcharset-c.patch
+	gettext-0.22.5-gettext-tools-gnulib-lib-localcharset-c.patch
+	gettext-0.22.5-gettext-runtime-intl-gnulib-lib-localename-h.patch
+	gettext-0.22.5-gettext-runtime-gnulib-lib-localename-h.patch
+	gettext-0.22.5-gettext-tools-gnulib-lib-localename-h.patch
+	gettext-0.22.5-gettext-runtime-intl-gnulib-lib-localename-unsafe-c.patch
+	gettext-0.22.5-gettext-runtime-gnulib-lib-localename-unsafe-c.patch
+	gettext-0.22.5-gettext-tools-gnulib-lib-localename-unsafe-c.patch
+"
+#	gettext-tests-cygwin.patch
+#	gettext-tools-tests-cygwin-no-undef-setlocale.patch
+#	gettext-localename.patch		0.19.3
+#	gettext-0.18.1.1-autopoint-V.patch
+#	gettext-0.19.3-localename.patch
+#	gettext-0.19.3-tests-cygwin.patch
+#	gettext-0.19.8.1-cygwin-ftm.patch
+#	gettext-0.19.8.1-no-woe32dll.patch
+#	gettext-0.19.8.1-have_wprintf.patch
+#	gettext-0.21.1-no-woe32dll.patch
+#	gettext-0.22-disable-libtextstyle.patch				0.22.2
+#	gettext-0.22-gettext-runtime-gnulib-lib-localename-c.patch	0.22.5
+#	gettext-0.22-gettext-runtime-intl-gnulib-lib-localename-c.patch	0.22.5
+#	gettext-0.22-gettext-tools-gnulib-lib-localename-c.patch	0.22.5
+# mingw	gettext-0.22-gettext-runtime-intl-configure-sh-printf-Windows-path.patch	0.22.2
+# mingw	gettext-0.22-gettext-runtime-configure-sh-printf-Windows-path.patch		0.22.2
+# mingw	gettext-0.22-gettext-tools-configure-sh-printf-Windows-path.patch		0.22.2
+# mingw	gettext-0.22-gettext-runtime-m4-build-to-host-m4-printf.patch			0.22.2
+#	$FEDORA/gettext-0.21-disable-libtextstyle.patch		f36
+#	$FEDORA/gettext-0.21-covscan.patch			f36
+#	$FEDORA/gettext-0.21-gnulib-perror-tests.patch		f36
+#	$FEDORA/gettext-0.21.1-disable-libtextstyle.patch	0.22
+#	$FEDORA/gettext-msgmerge-for-msgfmt.patch		f36
+
+DISTCLEANFILES="m4/libtool.m4"
+
+DIFF_EXCLUDES="
+	aclocal.m4 configure config.* libtool.m4 lt*.m4 ltmain.sh
+	Makefile.in intl.m4 po.m4
+	ChangeLog build-aux libtextstyle
+"
+
+DOCS="DEPENDENCIES gettext-runtime/intl/COPYING.LIB gettext-tools/doc/fdl.texi"
+
+#KEEP_LA_FILES=none
+
+DEPEND="libiconv-devel libncurses-devel libopenmpi-devel"
+DEPEND+=" libunistring-devel libxml2-devel"
+DEPEND+=" bzip2 coreutils diffutils emacs gawk gcc-core gcc-g++"
+DEPEND+=" git grep gzip make tar xz"
+BUILD_REQUIRES="$DEPEND"
+
+CYGCONF_ARGS=
+#	--disable-acl				do not support ACLs
+#	--disable-c++				do not build C++ sources
+#	 --enable-cross-guesses={conservative|risky}	specify policy for cross-compilation guesses
+#	 --enable-csharp[=IMPL]			choose preferred C# implementation (mono)
+#	--disable-curses			do not use libncurses, libtermcap even if they exist
+#	 --enable-dependency-tracking		do not reject slow dependency extractors
+#	--disable-dependency-tracking		speeds up one-time build
+#	 --enable-fast-install[=PKGS]		optimize for fast installation [default=]_LT_ENABLE_FAST_INSTALL_DEFAULT[]
+#	--disable-java				do not build Java sources
+#	--disable-largefile			omit support for large files
+#	--disable-libasprintf			do not build libasprintf
+#	--disable-libtool-lock			avoid locking (might break parallel builds)
+#	--disable-namespacing			build a library that exports undesired symbols
+#	--disable-nls				do not use Native Language Support
+#	--disable-openmp			do not use OpenMP
+#	 --enable-relocatable			install a package that can be moved in the file system
+#	--disable-rpath				do not hardcode runtime library paths
+#	 --enable-shared[=PKGS]			build shared libraries [default=]_LT_ENABLE_SHARED_DEFAULT[]
+#	 --enable-silent-rules			less verbose build output (undo: "make V=1")
+#	--disable-silent-rules			verbose build output (undo: "make V=0")
+#	 --enable-static[=PKGS]			build static libraries [default=]_LT_ENABLE_STATIC_DEFAULT[]
+#	--disable-threads			build without multithread safety
+#	 --enable-threads={isoc|posix|isoc+posix|windows}	specify multithreading API
+#	   --with-bison-prefix=DIR		search for bison's runtime data in DIR/share
+#	--without-bzip2				don't use bzip2 to compress the infrastructure archive
+#	   --with-cvs				use cvs to compress the infrastructure archive (deprecated)
+#	--without-emacs				do not use Emacs, don't install po-mode
+#	--without-git				don't use git to compress the infrastructure archive
+#	   --with-gnu-ld			assume the C compiler uses GNU ld [default=no]
+#	   --with-included-gettext		use the GNU gettext library included here
+#	   --with-included-libunistring		use the libunistring parts included here
+#	   --with-included-libxml		use the libxml2 included here
+#	--without-included-regex		don't compile regex; this is the default on systems with recent-enough versions of the GNU C Library (use with caution on other systems).
+#	--without-libcurses-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libcurses-prefix[=DIR]	search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libiconv-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libiconv-prefix[=DIR]		search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libintl-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libintl-prefix[=DIR]		search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libncurses-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libncurses-prefix[=DIR]	search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libtermcap-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libtermcap-prefix[=DIR]	search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libtextstyle-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libtextstyle-prefix[=DIR]	search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libunistring-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libunistring-prefix[=DIR]	search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libxcurses-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libxcurses-prefix[=DIR]	search for PACKLIBS in DIR/include and DIR/lib
+#	--without-libxml2-prefix		don't search for PACKLIBS in includedir and libdir
+#	   --with-libxml2-prefix[=DIR]		search for PACKLIBS in DIR/include and DIR/lib
+#	   --with-lispdir			override the default lisp directory
+#	   --with-pic[=PKGS]			try to use only PIC/non-PIC objects [default=use both]
+#	   --with-sysroot=DIR			search for dependent libraries within DIR (or the compiler's sysroot if not specified).
+#	--without-xz				don't use xz to compress the infrastructure archive
+
+PKG_NAMES="gettext-doc emacs-gettext
+	libasprintf0 libasprintf-devel libintl8 libintl-devel
+	gettext libgettextpo0 libgettextpo-devel gettext-devel"
+
+
+gettext_doc_CATEGORY="$CATEGORY Doc"
+gettext_doc_SUMMARY="$SUMMARY (documentation)"
+gettext_doc_CONTENTS="usr/share/doc/gettext/*/"
+
+
+emacs_gettext_CATEGORY="$CATEGORY Devel"
+emacs_gettext_SUMMARY="Emacs PO Mode"
+emacs_gettext_CONTENTS="usr/share/emacs/"
+
+
+libasprintf0_CATEGORY="Libs"
+libasprintf0_SUMMARY="C++ library for C-style formatted output"
+libasprintf0_CONTENTS="usr/bin/cygasprintf-0.dll"
+
+
+libasprintf_devel_CATEGORY="Devel"
+libasprintf_devel_SUMMARY="$libasprintf0_SUMMARY (development)"
+libasprintf_devel_CONTENTS="
+	usr/include/autosprintf.h
+	usr/lib/libasprintf.*
+	usr/share/info/autosprintf.info*
+"
+
+
+libintl8_CATEGORY="Libs"
+libintl8_SUMMARY="GNU Internationalization (runtime library)"
+libintl8_CONTENTS="usr/bin/cygintl-8.dll"
+
+
+libintl_devel_SUMMARY="GNU Internationalization (development)"
+libintl_devel_CONTENTS="
+	usr/include/libintl.h
+	usr/lib/libintl.*
+	usr/share/man/man3/
+"
+
+
+gettext_CATEGORY="$CATEGORY Devel Utils"
+gettext_CONTENTS="
+	--exclude=examples --exclude=html
+	usr/bin/envsubst.exe
+	usr/bin/gettext.*
+	usr/bin/ngettext.exe
+	usr/share/doc/gettext/
+	usr/share/locale/*/LC_MESSAGES/gettext-runtime.mo
+	usr/share/locale/locale.alias
+	usr/share/man/man1/gettext.*
+	usr/share/man/man1/envsubst.*
+	usr/share/man/man1/ngettext.*
+"
+
+
+libgettextpo0_CATEGORY="$CATEGORY Libs"
+libgettextpo0_SUMMARY="GNU Internationalization (runtime library)"
+libgettextpo0_CONTENTS="usr/bin/cyggettextpo-0.dll"
+
+
+libgettextpo_devel_CATEGORY="$CATEGORY Devel"
+libgettextpo_devel_SUMMARY="GNU Internationalization (development)"
+libgettextpo_devel_CONTENTS="
+	usr/include/gettext-po.h
+	usr/lib/libgettextpo.*
+"
+
+
+gettext_devel_CATEGORY="$CATEGORY Devel"
+gettext_devel_SUMMARY="$SUMMARY (development)"
+gettext_devel_REQUIRES="gettext git libintl-devel"
+gettext_devel_CONTENTS="
+	usr/bin/autopoint
+	usr/bin/cyggettextlib-*.dll
+	usr/bin/cyggettextsrc-*.dll
+	usr/bin/gettextize
+	usr/bin/msg*
+	usr/bin/recode-sr-latin.exe
+	usr/bin/xgettext.exe
+	usr/lib/gettext/*
+	usr/share/aclocal/
+	usr/share/gettext/
+	usr/share/gettext-*/
+	usr/share/info/gettext.info*
+	usr/share/locale/*/LC_MESSAGES/gettext-tools.mo
+	usr/share/man/man1/autopoint.*
+	usr/share/man/man1/gettextize.*
+	usr/share/man/man1/msg*.*
+	usr/share/man/man1/recode-sr-latin.*
+	usr/share/man/man1/xgettext.*
+"
+
+
+#MAKEOPTS+=" bin_PROGRAMS= bin_SCRIPTS= gettextsrc_DATA= DOC_FILES= JAVADOC2_FILES= "
+#MAKEOPTS+=" CATALOGS= HTMLS= INFO_DEPS= man_MANS= man_HTML= notrans_man_MANS= "
+
+
+src_compile() {
+	cd $S
+	libtoolize --copy --force || error "libtoolize failed"
+	./autogen.sh --skip-gnulib
+
+	cd $B
+# mingw	CYGCONF_SOURCE=$S/gettext-runtime
+	cygconf
+	cygmake aliaspath=/usr/share/locale:/usr/local/share/locale:/usr/share/X11/locale	# -j1
+}
+
+
+src_install() {
+	cd $B
+	cyginstall	# -j1
+
+	newbin $S/msghack.py msghack
+	doman $S/msghack.1
+
+	# static libraries are deleted during install
+	rm -f $D/usr/lib/libgettext{lib,src}.*
+
+	# csharp interface is not installed
+	rm -fr $D/usr/share/doc/${P}/csharpdoc/
+}
+
+
+src_test() {
+	cd $B/gettext-tools
+	cygtest
+
+	cd $B/gettext-runtime
+	cygtest
+}
+
+
+# SPDX-License-Identifier: GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND MIT
+LICENSE_SPDX="SPDX-License-Identifier: GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND MIT"
+LICENSE="GPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-or-later AND MIT"
+LICENSE_URI="
+COPYING gettext-tools/COPYING libtextstyle/COPYING
+gettext-runtime/intl/COPYING.LIB gettext-runtime/libasprintf/COPYING.LIB
+ gettext-runtime/libasprintf/COPYING
+gettext-tools/doc/fdl.texi gettext-runtime/libasprintf/fdl.texi
+ libtextstyle/doc/fdl.texi
+libtextstyle/lib/libxml/COPYING gettext-tools/gnulib-lib/libxml/COPYING
+ gnulib-local/lib/libxml/COPYING
+"
+
+CYGWIN_MAINTAINER="Brian%20Inglis"
+CYGWIN_MAINTAINER_EMAIL="Brian.Inglis@SystematicSW.ab.ca"
+
+UPSTREAM_MAINTAINER="Bruno%20Haible"
+UPSTREAM_MAINTAINER_EMAIL="bug-gettext@gnu.org"
+
+SUBJECT="${OSTYPE^}%20Package%20$NAME%20$VERSION"
+MAILTO="mailto:$UPSTREAM_MAINTAINER%20%3C$UPSTREAM_MAINTAINER_EMAIL%3E\
+?from=$CYGWIN_MAINTAINER%20%3C$CYGWIN_MAINTAINER_EMAIL%3E\
+\&subject=$SUBJECT\&body=$SUBJECT"
+

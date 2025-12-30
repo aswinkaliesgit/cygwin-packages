@@ -1,0 +1,33 @@
+--- origsrc/gettext-tools/tests/format-c-3-prg.c	2020-07-26 06:56:00.000000000 -0600
++++ src/gettext-tools/tests/format-c-3-prg.c	2021-07-26 23:26:38.655478800 -0600
+@@ -39,7 +39,7 @@
+ /* Disable the override of setlocale that libgnuintl.h activates on MacOS X
+    and Windows.  This test relies on the fake setlocale function in
+    setlocale.c.  */
+-#undef setlocale
++/* #undef setlocale */
+ #if defined _WIN32 && !defined __CYGWIN__
+ # define setlocale fake_setlocale
+ extern char *setlocale (int category, SETLOCALE_CONST char *locale);
+--- origsrc/gettext-tools/tests/format-c-4-prg.c	2020-07-26 06:56:00.000000000 -0600 
++++ src/gettext-tools/tests/format-c-4-prg.c	2021-07-26 23:26:38.655478800 -0600
+@@ -39,7 +39,7 @@
+ /* Disable the override of setlocale that libgnuintl.h activates on MacOS X
+    and Windows.  This test relies on the fake setlocale function in
+    setlocale.c.  */
+-#undef setlocale
++/* #undef setlocale */
+ #if defined _WIN32 && !defined __CYGWIN__
+ # define setlocale fake_setlocale
+ extern char *setlocale (int category, SETLOCALE_CONST char *locale);
+--- origsrc/gettext-tools/tests/plural-1-prg.c	2020-06-06 08:03:00.000000000 -0600
++++ src/gettext-tools/tests/plural-1-prg.c	2021-07-26 23:26:38.655478800 -0600
+@@ -35,7 +35,7 @@
+ /* Disable the override of setlocale that libgnuintl.h activates on MacOS X
+    and Windows.  This test relies on the fake setlocale function in
+    setlocale.c.  */
+-#undef setlocale
++/* #undef setlocale */
+ #if defined _WIN32 && !defined __CYGWIN__
+ # define setlocale fake_setlocale
+ extern char *setlocale (int category, SETLOCALE_CONST char *locale);
